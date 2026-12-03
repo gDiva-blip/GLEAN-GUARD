@@ -58,3 +58,15 @@ Use the runtime that matches the exact exported format, and implement preprocess
 - This project is an educational prototype, not a certified driving or legal-advice system. Always follow official local road rules and signs.
 - Low-confidence or unfamiliar signs should be checked against an official local source; the app should never invent a meaning.
 - Text-to-speech uses the browser/device voice and language availability.
+
+
+## Multilingual audio and safety modes
+
+The app defaults to English and provides English, Twi and French selectors in the header and beside identified-sign audio. Spoken explanations are accompanied by on-screen captions. Speech voice availability depends on the voices installed by the device/browser; Twi captions remain available even where a Twi speech voice is not installed.
+
+The role guidance distinguishes:
+- **Driver:** scan only before travelling or when safely parked. This prototype does not provide live driving alerts.
+- **Passenger:** scanning is allowed only when it does not distract the driver or obstruct their view.
+- **Pedestrian:** scan from a safe place away from moving traffic.
+
+The scan screen includes an in-app live camera and a separate gallery picker. Camera access generally requires HTTPS (or localhost) and browser permission. The existing prediction API integration is unchanged; configure `VITE_ROAD_SIGN_API_URL` to connect a compatible model endpoint.

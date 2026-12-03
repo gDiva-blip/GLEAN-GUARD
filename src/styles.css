@@ -4,3 +4,50 @@
 @media(max-width:850px){.topbar{padding:0 5%}main{padding-left:5%;padding-right:5%}.hero{padding:38px 5%}.scan-layout{grid-template-columns:1fr .75fr}.panel{padding:19px}.hero-art{width:190px}.footer{padding-left:5%;padding-right:5%}}
 @media(max-width:650px){.topbar{height:65px}.model-pill{font-size:10px;padding:8px 10px}.brand{font-size:13px}.brand-mark{width:30px;height:30px}.hero{min-height:0;margin-top:19px;padding:30px 22px;border-radius:18px}.hero-art{width:105px;height:145px}.road-sign{width:82px;height:82px;border-width:5px;border-radius:14px}.road-sign span{font-size:12px}.art-caption{right:-2px;bottom:0;font-size:9px}.spark-one{right:7px;top:8px}.spark-two{left:-1px;bottom:31px}.hero h1{font-size:34px}.hero-text{font-size:13px}.safety-note{font-size:10px}.role-section{padding-top:28px}.section-heading h2{font-size:18px}.role-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.role-option{justify-content:center;gap:5px;padding:10px 5px;font-size:11px}.role-icon{font-size:15px}.main-tabs{margin-top:18px}.scan-layout{grid-template-columns:1fr;padding-top:15px}.how-panel{display:none}.panel{padding:17px}.panel-heading h2{font-size:18px}.dropzone{min-height:180px}.sign-grid{grid-template-columns:1fr}.learn-intro{align-items:flex-start}.learn-intro h2{font-size:19px}.learn-badge{font-size:10px}.footer{flex-wrap:wrap;justify-content:flex-start}.footer>span:nth-child(2){order:3;flex-basis:100%}.footer-safety{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Language selection, role guidance, live camera and caption additions */
+.topbar-tools{display:flex;align-items:center;gap:12px}
+.language-control{display:flex;align-items:center;gap:7px;color:#637781;font-size:11px;font-weight:600}
+.language-control select{min-height:34px;padding:6px 28px 6px 10px;border:1px solid #d8e4e7;border-radius:8px;background:#fff;color:#173044;font:600 12px 'DM Sans',sans-serif}
+.role-reminder{margin:12px 0 0;padding:11px 14px;border-left:3px solid #16849c;background:#edf7f8;color:#49636c;font-size:12px;line-height:1.55;border-radius:0 8px 8px 0}
+.role-reminder.driver{border-left-color:#d49a30;background:#fff8e9;color:#695629}
+.role-reminder.passenger{border-left-color:#4c9b78;background:#eff8f2;color:#426a56}
+.role-reminder.pedestrian{border-left-color:#16849c}
+.capture-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:204px}
+.camera-launch,.gallery-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:170px;padding:18px;border:1.5px dashed #b9d1d5;border-radius:14px;background:#f8fbfb;color:#213c4e;font-size:13px;font-weight:700}
+.camera-launch span,.gallery-launch span{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#e3f3f0;color:#16849c;font-size:24px}
+.camera-launch:hover,.gallery-launch:hover{border-color:#16849c;background:#f3fbfa}
+.result-audio-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.result-audio-tools .language-control{padding:5px 8px;border:1px solid #e0e9eb;border-radius:8px;background:#fff}
+.result-audio-tools .language-control select{border:0;min-height:28px;padding:3px 22px 3px 4px}
+.caption-box{margin-top:11px;padding:11px 12px;border-left:3px solid #16849c;border-radius:0 9px 9px 0;background:#edf7f8;color:#365763}
+.caption-box strong{font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+.caption-box p{margin:5px 0 0;font-size:12px;line-height:1.55}
+.voice-note{margin:8px 0 0;color:#77878e;font-size:10px;line-height:1.45}
+.stop-audio{border-color:#e7caca;color:#a34444}
+.camera-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#0b1d2bd9}
+.camera-dialog{width:min(680px,100%);padding:20px;border-radius:17px;background:#fff;box-shadow:0 24px 70px #0005}
+.camera-dialog-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.camera-dialog-heading h2{margin:0;color:var(--navy);font:700 20px Manrope,sans-serif}
+.camera-close{width:36px;height:36px;border:0;border-radius:9px;background:#f0f4f5;color:#314c5a;font-size:25px;line-height:1}
+.camera-video{display:block;width:100%;max-height:60vh;min-height:220px;object-fit:cover;border-radius:12px;background:#102b3f}
+.camera-hint{margin:10px 0;color:#73828a;font-size:11px;line-height:1.5}
+.camera-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.camera-actions .gallery-launch{min-height:44px;flex-direction:row;padding:10px 14px;border-style:solid;font-size:12px}
+.camera-actions .gallery-launch span{display:none}
+.camera-actions .primary-button{min-height:44px;padding:0 18px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #68b8c8;outline-offset:3px}
+@media(max-width:650px){
+ .topbar{height:auto;min-height:65px;padding-top:10px;padding-bottom:10px;gap:8px}
+ .topbar-tools{gap:6px;flex-direction:column;align-items:flex-end}
+ .topbar-tools .model-pill{font-size:9px}
+ .language-control{font-size:10px}
+ .language-control select{min-height:30px;font-size:11px}
+ .capture-options{gap:8px;min-height:160px}
+ .camera-launch,.gallery-launch{min-height:150px;padding:12px 7px;font-size:11px}
+ .result-audio-tools{align-items:flex-start}
+ .camera-dialog{padding:14px}
+ .camera-video{min-height:190px}
+ .camera-actions{flex-wrap:wrap}
+}
